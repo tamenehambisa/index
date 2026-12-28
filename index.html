@@ -1,362 +1,1147 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tamene Hambisa | Portfolio</title>
-    <style>
-        /* General Styles */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        body {
-            background-color: #f4f7f6;
-            color: #333;
-            line-height: 1.6;
-            scroll-behavior: smooth; /* Smooth scrolling */
-        }
+<title>Developer Portfolio</title>
 
-        /* Navigation Bar */
-        nav {
-            background: #1a252f;
-            color: white;
-            padding: 15px 10%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
+<style>
 
-        nav .logo {
-            font-size: 24px;
-            font-weight: bold;
-            color: #3498db;
-        }
 
-        nav ul {
-            display: flex;
-            list-style: none;
-        }
 
-        nav ul li {
-            margin-left: 25px;
-        }
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
 
-        nav ul li a {
-            color: white;
-            text-decoration: none;
-            font-weight: 500;
-            transition: 0.3s;
-        }
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #050b27;
+    color: white;
+    overflow-x: hidden;
+}
 
-        nav ul li a:hover {
-            color: #3498db;
-        }
+:root {
+    --blue: #087cff;
+    --purple: #a000ff;
+    --pink: #e000ff;
+    --background: #050b27;
+    --card: #101a42;
+}
 
-        /* Hero Section */
-        .hero {
-            height: 80vh;
-            /* Background image URL - Replace with your actual image */
-            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1352&q=80');
-            background-size: cover;
-            background-position: center;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            text-align: center;
-            padding: 0 20px;
-        }
+/* NAVIGATION */
 
-        .hero h1 { font-size: 55px; margin-bottom: 10px; }
-        .hero p { font-size: 22px; margin-bottom: 30px; color: #bdc3c7; }
-        .btn {
-            background: #3498db;
-            color: white;
-            padding: 12px 30px;
-            text-decoration: none;
-            border-radius: 30px;
-            font-weight: bold;
-            transition: 0.3s;
-        }
-        .btn:hover { background: #2980b9; }
+header {
+    width: 100%;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #070d2d;
+    border-bottom: 1px solid #283a7c;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
 
-        /* Photo Styling in Hero Section */
-        .hero .profile-photo {
-            width: 180px; /* Size of the photo */
-            height: 180px;
-            border-radius: 50%; /* Makes it circular */
-            object-fit: cover; /* Ensures the image covers the area without distortion */
-            border: 5px solid #3498db; /* Border color */
-            margin-bottom: 20px;
-            box-shadow: 0 0 15px rgba(0,0,0,0.3); /* Shadow effect */
-        }
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #8d7cff;
+    letter-spacing: 2px;
+}
 
-        /* Section Styling */
-        .section {
-            padding: 80px 10%;
-            text-align: center;
-        }
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
 
-        .section h2 {
-            font-size: 36px;
-            margin-bottom: 20px;
-            position: relative;
-            padding-bottom: 10px;
-        }
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-size: 14px;
+    transition: .3s;
+}
 
-        .section h2::after {
-            content: '';
-            width: 60px;
-            height: 4px;
-            background: #3498db;
-            position: absolute;
-            bottom: 0;
-            left: 50%;
-            transform: translateX(-50%);
-        }
+.nav-links a:hover,
+.nav-links a.active {
+    color: #bd55ff;
+}
 
-        /* About Me Section with Photo */
-        .about-content {
-            max-width: 800px;
-            margin: 40px auto 0 auto; /* Center align the whole content */
-            text-align: left;
-            display: flex; /* Use flexbox for layout */
-            align-items: center; /* Vertically align items */
-            gap: 30px; /* Space between photo and text */
-            flex-wrap: wrap; /* Allow wrapping on smaller screens */
-            justify-content: center; /* Center content when wrapped */
-        }
+.menu-toggle {
+    display: none;
+    border: none;
+    background: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
 
-        .about-content .profile-photo-about {
-            width: 150px;
-            height: 150px;
-            border-radius: 8px; /* Slightly rounded corners */
-            object-fit: cover;
-            flex-shrink: 0; /* Prevent photo from shrinking */
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-        }
+/* HERO SECTION */
 
-        .about-content .about-text {
-            flex-grow: 1; /* Allow text to take up remaining space */
-        }
-        
-        .about-content p { margin-bottom: 15px; }
-        .about-content h3 { margin-top: 20px; margin-bottom: 10px; color: #2c3e50; }
+.hero {
+    min-height: 480px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 45px 7%;
+    background:
+        radial-gradient(circle at 75% 30%, #32116d 0%, transparent 40%),
+        linear-gradient(120deg, #050b27, #0c0b39);
+}
 
-        /* Project Grid */
-        .project-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-            margin-top: 40px;
-        }
+.hero-content {
+    max-width: 550px;
+}
 
-        .project-card {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            transition: transform 0.3s;
-        }
+.hero-content .greeting {
+    color: #00bfff;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
 
-        .project-card:hover { transform: translateY(-10px); }
-        .project-card img { width: 100%; height: 200px; object-fit: cover; }
-        .project-info { padding: 20px; }
-        .project-info h3 { margin-bottom: 10px; color: #2c3e50; }
-        .project-info p { font-size: 14px; color: #7f8c8d; }
+.hero-content h1 {
+    font-size: clamp(35px, 5vw, 55px);
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
 
-        /* Contact Form */
-        .contact-container {
-            max-width: 700px;
-            margin: 40px auto;
-            background: white;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
+.hero-content h1 span {
+    color: #b400ff;
+}
 
-        .contact-container input, .contact-container textarea {
-            width: 100%;
-            padding: 12px;
-            margin: 10px 0;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            outline: none;
-            font-size: 15px;
-        }
+.hero-content p {
+    font-size: 17px;
+    color: #c6c9e7;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
 
-        .contact-container button {
-            width: 100%;
-            padding: 12px;
-            background: #3498db;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 16px;
-            font-weight: bold;
-            transition: 0.3s;
-        }
-        .contact-container button:hover { background: #2980b9; }
+.hero-buttons {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
 
-  /* Social Media Links */
-        .social-links, .social-links-contact {
-            margin-top: 20px;
-        }
-        .social-links a, .social-links-contact a {
-            color: white; /* Color for footer links */
-            text-decoration: none;
-            margin: 0 15px;
-            font-size: 18px; /* Larger size for icons if used */
-            font-weight: bold;
-            transition: color 0.3s;
-        }
-        .social-links-contact a {
-             color: #3498db; /* Color for contact section links */
-        }
-        .social-links a:hover, .social-links-contact a:hover {
-            color: #2980b9;
-        }
+.btn {
+    display: inline-block;
+    padding: 13px 23px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    transition: .3s;
+}
 
-        /* Footer */
-        footer {
-            background: #1a252f;
-            color: white;
-            text-align: center;
-            padding: 30px;
-        }
-        footer p { margin: 5px 0; }
-        footer p:last-child {
-            font-size: 12px;
-            color: #7f8c8d;
-            margin-top: 10px;
-        }
+.btn-primary {
+    background: linear-gradient(90deg, #a000ff, #006aff);
+    color: white;
+    box-shadow: 0 5px 20px #8300ff66;
+}
 
-        /* Responsive adjustments */
-        @media (max-width: 768px) {
-            nav ul { flex-direction: column; text-align: center; margin-top: 15px; }
-            nav ul li { margin: 5px 0; }
-            .hero h1 { font-size: 40px; }
-            .hero p { font-size: 18px; }
-            .section { padding: 60px 10%; }
-            .about-content { flex-direction: column; } /* Stack photo and text on small screens */
-            .about-content .profile-photo-about { margin-bottom: 40px; }
-        }
-    </style>
+.btn-outline {
+    border: 1px solid #a000ff;
+    color: white;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 20px #9900ff77;
+}
+
+.hero-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.hero-image img {
+    width: 85%;
+    max-width: 370px;
+    height: 390px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 25px;
+    border: 2px solid #8c37ff;
+    box-shadow: 0 0 35px #6d00ff66;
+}
+
+/* GENERAL SECTION */
+
+section {
+    padding: 65px 7%;
+}
+
+.section-title {
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.section-title span {
+    color: #bd55ff;
+}
+
+.section-subtitle {
+    color: #aab2d7;
+    font-size: 14px;
+    margin-top: -20px;
+    margin-bottom: 30px;
+}
+
+/* ABOUT SECTION */
+
+.about {
+    background: #080f30;
+}
+
+.about-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.about-text h3 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.about-text h3 span {
+    color: #b400ff;
+}
+
+.about-text p {
+    color: #c1c8e4;
+    line-height: 1.8;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.about-image img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 1px solid #5445a4;
+    box-shadow: 0 0 20px #3b1b8b66;
+}
+
+/* SKILLS */
+
+.skills {
+    background: #050b27;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+ .skill-card {
+    background: linear-gradient(145deg, #111d4b, #0a1030);
+    border: 1px solid #5550a0;
+    border-radius: 15px;
+    padding: 25px 15px;
+    text-align: center;
+    transition: .3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-6px);
+    border-color: #b400ff;
+    box-shadow: 0 0 20px #8800ff44;
+}
+
+.skill-icon {
+    font-size: 42px;
+    margin-bottom: 13px;
+}
+
+.skill-card h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.skill-card p {
+    font-size: 12px;
+    color: #aeb8df;
+}
+
+/* PROJECTS */
+
+.projects {
+    background: #080f30;
+}
+
+.project-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.view-all {
+    color: #a978ff;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.project-card {
+    background: #10183c;
+    border: 1px solid #353d85;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    border-color: #a000ff;
+}
+
+.project-card img {
+    width: 100%;
+    height: 155px;
+    object-fit: cover;
+    display: block;
+}
+
+.project-info {
+    padding: 15px;
+}
+
+.project-info h3 {
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.project-info p {
+    color: #aab2d7;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.project-info a {
+    display: inline-block;
+    margin-top: 12px;
+    color: #b96aff;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+/* CONTACT */
+
+.contact {
+    background: #050b27;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+}
+
+.contact-info p {
+    color: #aab2d7;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.contact-item {
+    margin-bottom: 18px;
+    color: #d7dafa;
+    font-size: 14px;
+}
+
+.contact-item span {
+    color: #b400ff;
+    margin-right: 10px;
+}
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 14px;
+    border-radius: 9px;
+    border: 1px solid #48478f;
+    background: white;
+    color: black;
+    outline: none;
+    width: 100%;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #a000ff;
+}
+
+.contact-form textarea {
+    height: 130px;
+    resize: vertical;
+}
+
+.contact-form button {
+    border: none;
+    background: linear-gradient(90deg, #a000ff, #006aff);
+    color: white;
+    padding: 14px;
+    border-radius: 9px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.contact-form button:hover {
+    box-shadow: 0 0 20px #9200ff88;
+}
+
+/* SOCIAL LINKS */
+
+.social-links {
+    display: flex;
+    gap: 13px;
+    margin-top: 22px;
+}
+
+.social-links a {
+    width: 54px;
+    height: 54px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background: red;
+    border: 1px solid #5141a4;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.social-links a:hover {
+    background: #9400ff;
+    transform: translateY(-4px);
+}
+
+/* FOOTER */
+
+footer {
+    padding: 25px 10px;
+    background: blue;
+    text-align: center;
+    border-top: 1px solid #30366f;
+    color: #aab2d7;
+    font-size: 13px;
+}
+
+footer span {
+    color: #b400ff;
+}
+
+/* BACK TO TOP */
+
+.top-button {
+    position: fixed;
+    bottom: 25px;
+    right: 20px;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(90deg, #a000ff, #006aff);
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    display: none;
+    z-index: 100;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width: 850px) {
+
+    .hero {
+        grid-template-columns: 1fr 1fr;
+        padding: 40px 5%;
+    }
+
+    .hero-image img {
+        height: 320px;
+    }
+
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media(max-width: 600px) {
+
+    header {
+        padding: 15px 5%;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+ .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: #10183c;
+        padding: 22px;
+        flex-direction: column;
+        gap: 22px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 40px 6%;
+    }
+
+    .hero-content {
+        margin: auto;
+    }
+
+    .hero-content h1 {
+        font-size: 40px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-image {
+        margin-top: 30px;
+    }
+
+    .hero-image img {
+        width: 85%;
+        height: 290px;
+    }
+
+    section {
+        padding: 45px 5%;
+    }
+
+    .about-container,
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .skill-card {
+        padding: 20px 8px;
+    }
+
+    .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .project-card img {
+        height: 110px;
+    }
+
+    .project-info {
+        padding: 10px;
+    }
+
+    .project-info h3 {
+        font-size: 14px;
+    }
+
+    .project-info p {
+        font-size: 11px;
+    }
+
+    .section-title {
+        font-size: 25px;
+    }
+
+}
+
+</style>
+
 </head>
+
 <body>
 
-    <nav>
-        <div class="logo">Tamene Portfolio</div>
-        <ul>
-            <li><a href="#home">Home</a></li>
-            <li><a href="#about">About</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
+<!-- NAVIGATION -->
+
+<header>
+
+    <div class="logo">Tamene</div>
+
+    <button class="menu-toggle" onclick="toggleMenu()">
+        ☰
+    </button>
+
+    <nav class="nav-links" id="navLinks">
+
+        <a href="#home" class="active">Home</a>
+
+        <a href="#about">About</a>
+
+        <a href="#skills">Skills</a>
+
+        <a href="#projects">Projects</a>
+
+        <a href="#contact">Contact</a>
+
     </nav>
 
-    <header class="hero" id="home">
-        <!-- Replace 'images.jpg' with the actual path to your photo -->
-        <img src="df.jpg" alt=" Tamene Hambisa About Photo" class="profile-photo">
-        <h1>Hi, I'm Tamene Hambisa</h1>
-        <p>Full-Stack Web Developer & Designer</p>
-        <a href="#projects" class="btn">View My Work</a>
-    </header>
+</header>
 
-    <section class="section" id="about">
-        <h2>About Me</h2>
-        <div class="about-content">
-            <!-- Replace 'images/your_about_photo.jpg' with your photo for the about section -->
-            <img src="photo.jpg" alt="Tamene Hambisa About Photo" class="profile-photo-about">
-            <div class="about-text">
-                <p>
+<!-- HERO SECTION -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="greeting">
+            WELCOME TO MY PORTFOLIO
+        </div>
+
+        <h1>
+            Hi, I'm <span>Developer</span>
+        </h1>
+
+        <p>
+            Building modern web solutions.
+            I create innovative, responsive and
+            user-friendly digital experiences.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#projects" class="btn btn-primary">
+                View My Work →
+            </a>
+
+            <a href="#contact" class="btn btn-outline">
+                Contact Me
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img
+		   src="Tamittii.jpg" 
+           alt="Developer portrait"
+		   class="profile-photo"
+        >
+
+    </div>
+
+</section>
+
+<!-- ABOUT SECTION -->
+
+<section class="about" id="about">
+
+    <div class="about-container">
+
+        <div class="about-text">
+
+            <h2 class="section-title">
+                About <span>Me</span>
+            </h2>
+
+            <h3>
+                Passionate <span>Developer</span>
+            </h3>
+              <p>
                     My name is <strong>Tamene Hambisa</strong>, a dedicated Computer Science student with a profound passion for technology. 
                     I view coding as a medium to build solutions that bridge the gap between imagination and reality.
                 </p>
+            <p>
+                I'm a passionate developer who loves creating
+                innovative and user-friendly web applications.
+                I enjoy solving problems using technology
+                and building digital solutions.
+            </p>
+
+            <p>
+                My goal is to develop modern applications
+                that combine beautiful designs with
+                powerful functionality.
+            </p>
+
+            <a href="#contact" class="btn btn-primary">
+                Let's Work Together →
+            </a>
+
+        </div>
+
+        <div class="about-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1000"
+                alt="Developer working on a laptop"
+            >
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SKILLS SECTION -->
+
+<section class="skills" id="skills">
+
+    <h2 class="section-title">
+        My <span>Skills</span>
+    </h2>
+
+    <p class="section-subtitle">
+        Technologies and tools I work with.
+    </p>
+
+    <div class="skills-grid">
+
+        <div class="skill-card">
+ <div class="skill-icon">🌐</div>
+
+            <h3>HTML</h3>
+
+            <p>Modern web structure</p>
+
+        </div>
+
+        <div class="skill-card">
+
+            <div class="skill-icon">🎨</div>
+
+            <h3>CSS3</h3>
+
+            <p>Responsive web styling</p>
+
+        </div>
+
+        <div class="skill-card">
+
+            <div class="skill-icon">🟨</div>
+
+            <h3>JavaScript</h3>
+
+            <p>Interactive applications</p>
+
+        </div>
+
+        <div class="skill-card">
+
+            <div class="skill-icon">🐘</div>
+
+            <h3>PHP</h3>
+
+            <p>Backend development</p>
+
+        </div>
+
+        <div class="skill-card">
+
+            <div class="skill-icon">🐍</div>
+
+            <h3>Python</h3>
+
+            <p>Programming and automation</p>
+
+        </div>
+
+        <div class="skill-card">
+
+            <div class="skill-icon">🗄️</div>
+
+            <h3>MySQL</h3>
+
+            <p>Database management</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS SECTION -->
+
+<section class="projects" id="projects">
+
+    <div class="project-heading">
+
+        <h2 class="section-title">
+            My <span>Projects</span>
+        </h2>
+
+        <a href="#contact" class="view-all">
+            View All →
+        </a>
+
+    </div>
+
+    <p class="section-subtitle">
+        Some of my recent development projects.
+    </p>
+
+    <div class="project-grid">
+
+        <div class="project-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=700"
+                alt="Web development project"
+            >
+
+            <div class="project-info">
+
+                <h3>Web Development</h3>
+
                 <p>
-                    I am constantly seeking to expand my knowledge and skills in web development, aiming to create efficient, scalable, and user-friendly applications. My goal is to contribute to innovative projects and grow as a professional in the tech industry.
+                    Responsive websites built using
+                    HTML, CSS and JavaScript.
                 </p>
-                <h3>Technical Skills</h3>
-                <p><strong>Languages:</strong> Python, Java, C++, C#, JavaScript, PHP</p>
-                <p><strong>Web Technologies:</strong> React.js, Node.js, Firebase, MySQL, Tailwind CSS</p>
+
+                <a href="#contact">View Project →</a>
+
             </div>
+
         </div>
-    </section>
 
-    <section class="section" id="projects" style="background-color: #ebedef;">
-        <h2>Recent Projects</h2>
-        <div class="project-grid">
-            <div class="project-card">
-                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=500&q=60" alt="Admin Dashboard Project">
+        <div class="project-card">
 
+            <img
+                src="src="images/mobile-app.jpg"
+                alt="Mobile application project"
+            >
 
-<div class="project-info">
-                    <h3>Admin Dashboard</h3>
-                    <p>Business management system to track sales and users.</p>
-                </div>
+            <div class="project-info">
+
+                <h3>Mobile Applications</h3>
+
+                <p>
+                    Modern mobile interfaces and
+                    application development.
+                </p>
+
+                <a href="#contact">View Project →</a>
+
             </div>
-            <div class="project-card">
-                <img src="https://images.unsplash.com/photo-1557821552-17105176677c?auto=format&fit=crop&w=500&q=60" alt="E-Commerce Website Project">
-                <div class="project-info">
-                    <h3>E-Commerce Web</h3>
-                    <p>Online shopping platform with secure payment integration.</p>
-                </div>
-            </div>
-            <div class="project-card">
-                <img src="https://images.unsplash.com/photo-1587854692137-827c8a00263f?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60" alt="Hospital System Project">
-                <div class="project-info">
-                    <h3>Hospital System</h3>
-                    <p>Digital platform for patient registration and scheduling.</p>
-                </div>
-            </div>
+
         </div>
-    </section>
 
-    <section class="section" id="contact">
-        <h2>Get In Touch</h2>
-        <p>Your message will be sent directly to my email.</p>
-        
-        <div class="contact-container">
-            <!-- !!! IMPORTANT: Replace YOUR_UNIQUE_FORM_ID_HERE with your actual Formspree ID !!! -->
-            <form action="https://formspree.io/f/xbdokpre" method="POST">
-                <input type="text" name="name" placeholder="Your Full Name" required>
-                <input type="email" name="_replyto" placeholder="Your Email Address" required>
-                <textarea name="message" rows="5" placeholder="Write your message here..." required></textarea>
+        <div class="project-card">
+
+            <img
+                src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=700"
+                alt="Technology project"
+            >
+
+            <div class="project-info">
+
+                <h3>Technology Projects</h3>
+
+                <p>
+                    Innovative software and
+                    technology solutions.
+                </p>
+
+                <a href="#contact">View Project →</a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT SECTION -->
+
+<section class="contact" id="contact">
+
+    <h2 class="section-title">
+        Contact <span>Me</span>
+    </h2>
+
+    <p class="section-subtitle">
+        Have a project in mind? Let's connect.
+    </p>
+
+    <div class="contact-container">
+
+        <div class="contact-info">
+
+            <h3 style="margin-bottom:15px;">
+                Let's Talk
+            </h3>
+
+            <p>
+                I'm always interested in discussing
+                new projects, creative ideas and
+                opportunities to build something great.
+            </p>
+			<div class="contact-item">
+                <span>name</span>
+                Tamene Hambisa
+            </div>
+			
+
                 
-                <button type="submit">Send Message</button>
-            </form>
+				<div class="contact-item">
+                <span>phone number</span>
+                0917135822
+            </div>
+			   <div class="contact-item">
+			<span>✉</span>
+                tamenehambisa9@gmal.com
+            </div>
+
+            <div class="contact-item">
+                <span>📍</span>
+                Ethiopia
+            </div>
+
+            <div class="social-links">
+
+                <a href="https://tamenehambisa.github.io/index/" target="_blank" rel="noopener">Gt</a> |
+				<a href="https://www.instagram.com/tamene2116?bqrl=MXBrbnloM3I1dmlwbg==" target="_blank" rel="noopener">Igrm</a>|
+                <a href="https://www.facebook.com/profile.php?id=61587701511729" target="_blank" rel="noopener">FB</a>|
+                <a href="https://www.linkedin.com/in/tamene9-hambisa-b640b4459/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B00NOpqBbQ1Ki4QpibcVG7A%3D%3D" target="_blank" rel="noopener">ldn</a>|
+                <a href="https://t.me/tamenecsmu28" target="_blank" rel="noopener">Tgrm</a>|
+                <a href="https://youtube.com/@tamenebright?si=GYZXb85Rc7UmYGnJ" target="_blank" rel="noopener">Ytbe</a>|
+				<a href="https://WatsApp.com/@tamenehambisa21" target="_blank" rel="noopener">WApp</a>|
+ <a href="tamenehambisa9@gmal.com">Email</a>
+
+            </div>
+
         </div>
-        
-        <div class="social-links-contact">
-            <p>Or connect with me on:</p>
-            <!-- Replace '#' with your actual social media profile links -->
-            <a href="https://www.linkedin.com/in/tamene-hambisa-..." target="_blank">LinkedIn</a> |
-            <a href="https://github.com/TameneHambisa" target="_blank">GitHub</a> |
-            <a href="https://t.me/tamenecsmu28" target="_blank">Telegram</a>
-            <!-- Add more links if you have them -->
-        </div>
-    </section>
-    
-    <footer>
-        <p>&copy; 2026 Tamene Hambisa. All Rights Reserved.</p>
-        <div class="social-links">
-            <!-- Social links in footer, adjust color in CSS if needed -->
-             <a href="https://www.linkedin.com/in/tamene-hambisa-..." target="_blank">LinkedIn</a> |
-            <a href="https://github.com/TameneHambisa" target="_blank">GitHub</a> |
-            <a href="https://t.me/tamenecsmu28" target="_blank">Telegram</a>
-        </div>
-    </footer>
+
+        <form class="contact-form" id="contactForm">
+
+            <input
+                type="text"
+                id="name"
+                placeholder="Your Name"
+                required
+            >
+
+            <input
+                type="email"
+                id="email"
+                placeholder="Your Email"
+                required
+            >
+
+            <input
+                type="text"
+                id="subject"
+                placeholder="Subject"
+                required
+            >
+
+            <textarea
+                id="message"
+                placeholder="Your Message"
+                required
+            ></textarea>
+
+            <button type="submit">
+                Send Message →
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © <span id="2025"></span> Tamene Hambisa Portfolio.
+        All Rights Reserved.
+    </p>
+
+    <p style="margin-top:10px;">
+        Designed with ❤️ and Code.
+    </p>
+
+</footer>
+
+<button class="top-button" id="topButton" onclick="goToTop()">
+    ↑
+</button>
+
+<script>
+
+// MOBILE NAVIGATION
+
+function toggleMenu() {
+
+    document
+        .getElementById("navLinks")
+        .classList.toggle("active");
+
+}
+
+// CLOSE MOBILE MENU AFTER CLICK
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        document
+            .getElementById("navLinks")
+            .classList.remove("active");
+
+    });
+
+});
+
+// ACTIVE NAVIGATION
+
+const sections = document.querySelectorAll("section");
+
+const navItems = document.querySelectorAll(".nav-links a");
+
+window.addEventListener("scroll", () => {
+
+    let current = "";
+
+    sections.forEach(section => {
+
+        const sectionTop = section.offsetTop - 130;
+
+        if (window.scrollY >= sectionTop) {
+            current = section.getAttribute("id");
+        }
+
+    });
+
+    navItems.forEach(link => {
+
+        link.classList.remove("active");
+
+        if (link.getAttribute("href") === "#" + current) {
+            link.classList.add("active");
+        }
+
+    });
+
+});
+
+// BACK TO TOP BUTTON
+
+const topButton = document.getElementById("topButton");
+
+window.addEventListener("scroll", () => {
+
+    if (window.scrollY > 400) {
+
+        topButton.style.display = "block";
+
+    } else {
+
+        topButton.style.display = "none";
+
+    }
+
+});
+
+function goToTop() {
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+// CONTACT FORM
+
+document
+    .getElementById("contactForm")
+    .addEventListener("submit", function(event) {
+
+        event.preventDefault();
+
+        const name = document.getElementById("name").value.trim();
+
+        const email = document.getElementById("email").value.trim();
+
+        const subject = document.getElementById("subject").value.trim();
+
+        const message = document.getElementById("message").value.trim();
+
+        if (!name  !email  !subject || !message) {
+
+            alert("Please fill in all fields.");
+
+            return;
+
+        }
+
+        const recipient = "yourname@example.com";
+
+        const body =
+            "Name: " + name +
+            "\nEmail: " + email +
+            "\n\n" + message;
+
+        const mailto =
+            "mailto:" + recipient +
+            "?subject=" + encodeURIComponent(subject) +
+            "&body=" + encodeURIComponent(body);
+
+        window.location.href = mailto;
+
+    });
+
+// AUTOMATIC COPYRIGHT YEAR
+
+document.getElementById("20258+").textContent =
+    new Date().getFullYear();
+
+</script>
 
 </body>
 </html>
-
